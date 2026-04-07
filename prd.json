@@ -1,0 +1,185 @@
+{
+  "project_metadata": {
+    "project_name": "contracting-manager-connect",
+    "project_category": "ERP SaaS Landing Page",
+    "description": "Landing page for a professional ERP system focused on the construction sector. Features a glassmorphism design. Showcases all key modules: Project, HR, Inventory, CRM, Accounting. Emphasizes professional appearance, security (role-based auth), and business-ready branding.",
+    "core_purpose": "Centralized management for construction company operations—division, project, HR, inventory, accounting, CRM.",
+    "target_audience": "Construction firm admins, division managers, supervisors, business owners",
+    "key_features": [
+      "Role-based division management",
+      "Project/Workflow module overview",
+      "HR Attendee/Payroll showcase",
+      "Inventory/Materials demo",
+      "Accounting/Extracts/Profit overview",
+      "CRM/Client/Contractors summary",
+      "Professional glassmorphism UI"
+    ]
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "Home",
+        "route": "/",
+        "show_in_nav": true,
+        "nav_order": 1,
+        "purpose": "Display professional ERP features, drive demo interest, inform new users.",
+        "description": "Single landing page visually representing Construction Company ERP. 2 main sections: glassmorphic hero + value prop, feature/module grid. Layout: header, main panel (80vh+), module overviews, footer. Minimal spacing, max-width container (1440px), glassmorphism with blue/gray/indigo gradients and subtle drop shadows. All content visually layered: header (z-100), main/hero (z-10), cards (z-20 secondary), footer (z-90). Responsive: mobile stacks, desktop grid. Icons: engineering, accounting, warehouse, HR, CRM. CTA: main button glows, cards hover with scale/blur. Images: high-contrast architectural photography, consistent desaturated palette. Typography: Plus Jakarta Sans bold, large hero heading, normal case for section titles. No backend-driven content rendered, dummy static demo data only. No sidebar. No registration/CRUD buttons.",
+        "sections": [
+          "Header",
+          "MainHeroPanel",
+          "FeatureOverviewCards",
+          "Footer"
+        ],
+        "content_notes": "All features and modules listed for overview only. No interactivity (CRUD, forms) exposed. Only branding, navigation, and sectioning allowed.",
+        "data_needs": [
+          "ERP features summary",
+          "Hero image asset",
+          "Company branding"
+        ],
+        "is_protected": false
+      }
+    ],
+    "navigation": {
+      "type": "horizontal",
+      "position": "top-fixed",
+      "style": "glassmorphism",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": [],
+      "links": [
+        {
+          "label": "Home",
+          "route": "/"
+        },
+        {
+          "label": "Login",
+          "route": "/login"
+        }
+      ]
+    },
+    "theme": {
+      "design_dna": "GLASSMORPHISM",
+      "color_scheme": "glass indigo/blue, gradients, dark bg, white text",
+      "primary_color": "#1B263B",
+      "secondary_color": "#778da9",
+      "accent_color": "#34a3ff",
+      "font_family": "Plus Jakarta Sans",
+      "font_type": "sans-serif",
+      "border_radius": "20px (cards/buttons), 0px (container)",
+      "shadow_style": "xl-glass",
+      "animation_style": "framer-smooth-fade, hover:scale/blur",
+      "interaction_style": "hover glow, fade-in, button pulse"
+    },
+    "components": [
+      {
+        "component_name": "Header",
+        "type": "header",
+        "description": "Horizontally fixed top bar spanning 100vw, glassmorphism with blur:20px, 24px side padding, logo left, nav links right, primary blue button (rounded-2xl) for Login. Text: Plus Jakarta Sans bold, 18-24px. Z-index:100. Sticky on scroll, subtle fade background transition on hover.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Global navigation, quick access to main areas",
+        "props": []
+      },
+      {
+        "component_name": "MainHeroPanel",
+        "type": "hero_section",
+        "description": "Central content pane; 2-column flex (md+), vertical on mobile. Left: H1 (9xl weight, Plus Jakarta Sans), short ERP mission/subtitle (semibold, 2xl), bullet points icons (Sales, HR, Accounting, Project, CRM, Inventory), animated glowing border. CTA buttons (Get Demo, Contact) below, pill-shaped, hover glow. Right: Glass panel (radius-2xl, shadow-xl), 480x320px area with professional high-res construction stock image (deep blue/grey overlay, glass accent). Responsive height 85vh. Gap:12, px-8/pb-12 mobile, px-28/pb-24 desktop. Z-index:10.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Introduce core ERP value, strong visual impact, drive conversions.",
+        "props": []
+      },
+      {
+        "component_name": "FeatureOverviewCards",
+        "type": "feature_list",
+        "description": "Grid (lg: 3-column, sm: 1-column) of glassmorphic feature cards (radius-2xl, shadow-lg, gradient overlays). Each card: colored icon (Sales, HR, Accounting, etc.), bold title (Plus Jakarta Sans, 2xl), micro-description (1-line, md font), small fade-in animation on scroll. 12px vertical gap. Layout breaks to stack mode on mobile.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Showcase essential modules in the ERP at a glance.",
+        "props": []
+      },
+      {
+        "component_name": "Footer",
+        "type": "footer",
+        "description": "Full-width glassmorphic bottom bar, 20px radius, shadow-md, 32px top/bottom padding, links left (About, Privacy, Legal), company name center (light weight, tracking-wide, 16px), social icons right (rounded hover effect). Text color: slate-200. Z-index:90. Stays pinned at bottom.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Legal, attribution, navigation to supporting info.",
+        "props": []
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": false,
+      "max_width": "1440px",
+      "spacing": "32px section vertical, 12px between items",
+      "footer_links": [
+        {
+          "label": "About",
+          "route": "/about"
+        },
+        {
+          "label": "Privacy",
+          "route": "/privacy"
+        },
+        {
+          "label": "Legal",
+          "route": "/legal"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "requires_backend": true,
+    "apis": [],
+    "database": {
+      "models": []
+    },
+    "authentication": {
+      "required": true,
+      "type": "internal/auth",
+      "providers": [],
+      "protected_apis": null
+    },
+    "external_apis": [],
+    "file_storage": {
+      "required": false,
+      "types": [],
+      "max_size": "N/A"
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React 18+",
+      "routing": "react-router-dom (SPA, Home only)",
+      "styling": "Tailwind v4, glassmorphism from theme",
+      "state_management": "N/A (static landing only)",
+      "animation": "framer-motion for fade, blur, hover scale transitions",
+      "dependencies": [
+        "react",
+        "react-router-dom",
+        "tailwindcss@4",
+        "framer-motion"
+      ]
+    },
+    "backend": {
+      "framework": "Go (Gin)",
+      "database": "PostgreSQL, normalized for ERP entities. Diagrams not provided, only for demo.",
+      "orm": "GORM",
+      "auth": "internal/auth with username/password, roles, department-based access. JWT. No social login.",
+      "dependencies": [
+        "github.com/gin-gonic/gin",
+        "gorm.io/gorm",
+        "github.com/lib/pq",
+        "github.com/golang-jwt/jwt",
+        "internal/auth",
+        "internal/apperror"
+      ]
+    }
+  }
+}
